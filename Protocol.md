@@ -1,4 +1,5 @@
 ##TiesDB Packet
+
 `
                           +---------------------+
                 Transport |    packet header    | Mandatory
@@ -15,6 +16,7 @@
 `
 
 ###TiesDB Packet Header
+
 `  [0:32] pHeader
 
       0                   1                   2                   3
