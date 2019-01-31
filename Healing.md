@@ -1,0 +1,2 @@
+# Healing on Recollection Request
+![TiesDB Healing Process Diagram](https://gist.githubusercontent.com/ya-enot/81938fc379edf1846a2dfadfc903d312/raw/d6db0d031531d36e3693a582c28e891466b57ee4/TiesDB%2520Healing%2520Process%2520Diagram.svg)
