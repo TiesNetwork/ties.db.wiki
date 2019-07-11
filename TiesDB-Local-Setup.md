@@ -15,39 +15,46 @@
 * Version 1.8 of Java [Runtime](https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) or [JDK](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 
 ## Schema setup
-All definitions of the data structures which are storing in TisDB are in the Schemа Smart Contract in the blockchain. For local deployment, you need to install a blockchain and deploy the contracts.
+All definitions of the data structures which are storing in TisDB are in the Schemа Smart Contract, in the blockchain.
+For local deployment, you need to install a blockchain and deploy the contracts.
 
 ### Ethereum local setup
-First you need to obtain stable version of ethereum blockchain for your system. For this installation we will use **go-ethereum** version [1.8.27-4bcc0a37](https://geth.ethereum.org/downloads).
-Extract the downloaded archive to any directory and open the console in this directory. Then run the following commands in the console window:
+First, you need to obtain a stable version of ethereum blockchain for your system.
+For this installation, we will use **go-ethereum** of version [1.8.27-4bcc0a37](https://geth.ethereum.org/downloads).
+Extract the downloaded archive to any directory and open the console in this directory.
+Then run the following commands in the console window:
 ```shell
 geth --miner.gastarget 1000000000 --dev.period 1 --dev --exec "while(eth.getBlock('latest').gasLimit<7000000){}" console
 ```
-It will prepare the necessary gas limit for the deployment of TiesDB contracts. After successful completion, run **geth** in console mode:
+It will prepare the necessary gas limit for the deployment of TiesDB contracts.
+After successful completion run **geth** in console mode:
 ```shell
 geth --miner.gastarget 1000000000 --rpc --dev console
 ```
-You should see that **geth** started successfully and prompting for command input. Enter the following commands in **geth** window:
+You should see that **geth** started successfully and prompting for command input.
+Enter the following commands in **geth** window:
 ```js
 for(var i=3;i>0;i--){personal.unlockAccount(personal.newAccount(''), '', 1000000);}
 ```
-Three new accounts for your data nodes will be created. Now you are ready for contract deployment.
+Three new accounts, for your data nodes, will be created.
+Now you are ready for contract deployment.
 
 ### Contracts deployment
-To store data structure difinitions you should deploy the TiesDB contracts to prepared blockchain. For this you will need tools described in [prerequisites](#prerequisites).
+To store data structure definitions, you should deploy the TiesDB contracts to the prepared blockchain.
+You will need tools described in [prerequisites](#prerequisites) for this.
 
-Use git to obtain the contracts source code using the following commands:
+Use **git** to obtain the contracts source code with this commands:
 ```shell
 git clone --no-checkout "https://github.com/TiesNetwork/ties.db-contracts.git" contracts
 cd contracts
 git checkout --detach 1115debfe0b60d291221f1ad4c3e2ac77445967e
 ```
-Then build the contracts and deploy them to the running local ethereum blockchain:
+Then build the contracts and deploy them, to the running local ethereum blockchain:
 ```shell
 npm ci
 npm run migrate
 ```
-On successful deployment you will see addresses of newly deployed contracts and nodes like:
+If the deployment is successful, you will see the addresses of newly deployed contracts and nodes, like:
 ```shell
         TiesDB: <contractaddress>
 NoRestrictions: <restrictaddress>
@@ -55,22 +62,28 @@ NoRestrictions: <restrictaddress>
    Node[2]: 0x<node2stripaddress>
    Node[3]: 0x<node3stripaddress>
 ```
-> ***You will need them later for configuration so write them down.***
+> ***You will need them later for configuration, so write them down.***
 
 ## Database setup
-Database installation described here consists of three data nodes and one coordinator connected to them. The data nodes are dedicated machines (maybe virtual) with different IP addresses. The coordinator node could be installed locally.
+Database installation, described here, consists of three data nodes and one coordinator, connected to them.
+Data nodes are dedicated machines (maybe virtual), with different IP-addresses.
+The coordinator node could be installed locally.
 
 ### Data Node rollout 
 > *You should run this step on each of data node machines*
 
-Download the binary distribution of TiesDB node from [GitHub](https://github.com/TiesNetwork/ties.db/releases). Extract the archive to destination folder and edit the `conf/tiesdb.yaml` setting the ***contractAddress*** parameter to adress, obtained from the [contracts deployment](#contracts-deployment). Then start the node:
+Download the binary distribution of TiesDB node from [GitHub](https://github.com/TiesNetwork/ties.db/releases). 
+Extract the archive to the destination folder and edit the `conf/tiesdb.yaml` setting the ***contractAddress*** parameter to address, obtained from the [contracts deployment](#contracts-deployment).
+Then start the node:
 ```shell
 bin/tiesdb
 ```
 
 ### Coordinator rollout
-Download the binary distribution of TiesDB coordinator from [GitHub](https://github.com/TiesNetwork/ties.db/releases). Extract the archive to destination folder and edit the `conf/tiesdb.yaml` setting the ***contractAddress*** parameter to address, obtained from the [contracts deployment](#contracts-deployment) and ***nodesUrl*** parameter to *`file:nodes.json`*. Then create file *`nodes.json`* in the coordinator directory with the following contents:
-> Replace the *`<nodestripaddress>`* by the actual addresses without the *`0x`* prefix, obtained from the [contracts deployment](#contracts-deployment), and *`<nodeipaddress>`* by the actual IP addresses of the data nodes
+Download the binary distribution of TiesDB coordinator from [GitHub](https://github.com/TiesNetwork/ties.db/releases).
+Extract the archive to destination folder and edit the `conf/tiesdb.yaml` setting the ***contractAddress*** parameter to address, obtained from the [contracts deployment](#contracts-deployment) and ***nodesUrl*** parameter to *`file:nodes.json`*.
+Then create file *`nodes.json`* in the coordinator directory with the following contents:
+> Replace the *`<nodestripaddress>`* by the actual addresses, without the *`0x`* prefix, obtained from the [contracts deployment](#contracts-deployment) and *`<nodeipaddress>`* by the actual IP-addresses of the data nodes
 ```json
 {
   "60x<node1stripaddress>": "ws://<node1ipaddress>:8080/websocket",
@@ -84,12 +97,13 @@ bin/tiesdb-coordinator
 ```
 
 ## Designer setup
-The TiesDB Schema Designer will be useful for data structure manipulation.
-To build the designer you also need [prerequisites](#prerequisites) and also latest version of [yarn](https://yarnpkg.com). Install it by using the instructions from the official site, or by running the following command:
+TiesDB Schema Designer will be useful for data structure manipulation.
+To build the designer you also need [prerequisites](#prerequisites) and latest version of [yarn](https://yarnpkg.com).
+Install it by using the instructions from the official site or by running the following command:
 ```shell
 npm install yarn -g
 ```
-You can obtain the TiesDB Schema Designer source code using the following command:
+You can obtain the TiesDB Schema Designer source code using this command:
 ```shell
 git clone --no-checkout "https://github.com/TiesNetwork/ties.db-ui.git" designer
 cd designer
