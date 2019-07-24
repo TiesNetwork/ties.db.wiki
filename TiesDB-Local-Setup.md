@@ -15,7 +15,7 @@
 * Version 1.8 of Java [Runtime](https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) or [JDK](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 
 ## Schema setup
-All definitions of the data structures which are storing in TisDB are in the Schemа Smart Contract, in the blockchain.
+All definitions of the data structures which are storing in TiesDB are in the Schemа Smart Contract, in the blockchain.
 For local deployment, you need to install a blockchain and deploy the contracts.
 
 ### Ethereum local setup
